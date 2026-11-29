@@ -10,7 +10,5 @@ list_expenses() {
         return 0
     fi
 
-    echo "ID,DATE,AMOUNT,CATEGORY,NOTE" | column -s, -t
-
-    tail -n +2 "$file" | column -s, -t
+    { head -n 1 "$file"; tail -n +2 "$file"; } | column -s, -t
 }

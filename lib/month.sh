@@ -1,12 +1,15 @@
 #!/bin/bash
 
-
 monthly_expenses() {
-    local file="data/expense.csv"
+    local script_dir
+    local file
     local current_month
     local total=0
+    local id date amount category
     local -A category_totals=()
-    local category
+
+    script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+    file="$script_dir/data/expense.csv"
 
     current_month=$(date +%Y-%m)
 
@@ -18,20 +21,26 @@ monthly_expenses() {
     echo "Monthly Expense Report - $(date +%B\ %Y)"
 
     while IFS=, read -r id date amount category _; do
-        [[ "$id" == "id" ]] && continue
+        [[ "${id,,}" == "id" ]] && continue
         [[ -z "$id" ]] && continue
 
         if [[ "$date" == "$current_month"* ]]; then
+            if [[ ! "$amount" =~ ^[0-9]+$ ]] || [[ ${#amount} -gt 12 ]]; then
+                echo "Warning: Skipping invalid amount for expense ID $id." >&2
+                continue
+            fi
+
             total=$((total + amount))
 
             category="${category:-Uncategorized}"
+            category="${category,,}"
 
             category_totals["$category"]=$(( ${category_totals["$category"]:-0} + amount ))
         fi
 
     done < "$file"
 
-        echo ""
+    echo ""
     echo "Expenses by category:"
 
     if [[ ${#category_totals[@]} -eq 0 ]]; then

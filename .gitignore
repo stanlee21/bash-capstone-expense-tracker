@@ -1,4 +1,5 @@
 # Personal financial records
+data/expense.csv
 
 # Log files
 *.log

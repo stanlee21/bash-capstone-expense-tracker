@@ -22,6 +22,11 @@ add_expense() {
         return 1
     fi
 
+    if [[ ${#AMOUNT} -gt 12 ]]; then
+        echo "Error: Amount is too large. Maximum allowed amount is 12 digits."
+        return 1
+    fi
+
     if [[ -z "$NOTE" ]]; then
         NOTE="None"
     fi
@@ -49,5 +54,5 @@ add_expense() {
     CURRENT_DATE=$(date "+%Y-%m-%d %H:%M")
 
     echo "$ID,$CURRENT_DATE,$AMOUNT,$CATEGORY,$NOTE" >> "$file"
-    echo "Success: Added \$$AMOUNT to $CATEGORY (ID: $ID)"
+    echo "Success: Added $AMOUNT XAF to $CATEGORY (ID: $ID)"
 }
