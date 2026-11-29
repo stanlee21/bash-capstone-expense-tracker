@@ -167,7 +167,7 @@ Each record contains:
 
 | Field | Description |
 | --- | --- |
-| id | Unique expense identifier |
+| ID | Unique expense identifier |
 | date | Date and time the expense was recorded |
 | amount | Expense amount in XAF |
 | category | Expense category |
