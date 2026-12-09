@@ -115,10 +115,10 @@ Displays all recorded expenses in aligned columns.
 **Delete an expense**
 
 ```bash
-./expense.sh delete ID
+./expense.sh delete 179397420012345
 ```
 
-Replace `ID` with the unique ID of an existing expense.
+Replace the example ID with the actual ID of an existing expense. You can find expense IDs using the list command.
 
 **View total spending**
 
@@ -156,11 +156,11 @@ The CSV file uses the following columns:
 
 | Column | Description |
 | --- | --- |
-| ID | Unique expense identifier |
-| Date | Date and time the expense was recorded |
-| Amount | Expense amount in XAF |
-| Category | Expense category |
-| Note | Optional description |
+| id | Unique numeric expense identifier |
+| date | Date and time the expense was recorded (`YYYY-MM-DD HH:MM`) |
+| amount | Expense amount in XAF |
+| category | Expense category |
+| note | Optional description |
 
 A sample file is provided at `data/expense.example.csv`.
 
@@ -184,6 +184,7 @@ The application can be tested by:
 - Testing categories and notes containing spaces.
 - Running commands with missing or additional arguments.
 - Running the application from outside the project directory.
+- Testing missing expense files and CSV records without a trailing newline.
 
 ## Learning Objectives
 

@@ -1,7 +1,5 @@
 # Personal Expense Tracker: Specification
 
-## In One Sentence
-
 The Personal Expense Tracker is a Bash command-line application that helps users record, manage, and analyse personal expenses to understand where their money goes.
 
 ## Who Will Use It, and When?
@@ -51,9 +49,9 @@ Example success message:
 Success: Added 1500 XAF to Transport (ID: GENERATED_ID)
 ```
 
-The application generates a unique expense ID and records the current date and time.
+The application generates a unique numeric expense ID using the current Unix timestamp and a random number. It also records the current date and time.
 
-The amount must be a positive whole number greater than zero, without leading zeroes, and must not exceed 12 digits. Categories and notes must not contain commas because records are stored as CSV.
+The amount must be a positive whole number greater than zero, without leading zeroes, and must not exceed 12 digits. Categories and notes must not contain commas because records are stored as CSV. If no note is provided, the application stores `None`.
 
 ### List Command
 
@@ -66,13 +64,13 @@ Displays all recorded expenses in aligned columns.
 Example output:
 
 ```text
-ID              Date        Amount  Category   Note
-20261106141025  2026-11-06  1500    Food       Lunch
-20261107121530  2026-11-07  3000    Transport  Taxi fare
-20261108103045  2026-11-08  5000    Shopping   Groceries
+ID               Date                 Amount  Category   Note
+179397420012345  2026-11-06 14:10     1500    Food       Lunch
+179406093023456  2026-11-07 12:15     3000    Transport  Taxi fare
+179414824534567  2026-11-08 10:30     5000    Shopping   Groceries
 ```
 
-If the expense file is empty or contains only its header, the application displays:
+If the expense file is missing, empty, or contains only its header, the application displays:
 
 ```text
 Your expense tracker is empty.
@@ -83,16 +81,16 @@ Your expense tracker is empty.
 Removes an expense using its unique ID.
 
 ```bash
-./expense.sh delete 6678
+./expense.sh delete 179397420012345
 ```
 
 Example success message:
 
 ```text
-Success: Deleted expense ID 6678
+Success: Deleted expense ID 179397420012345
 ```
 
-The application checks whether the ID exists before deleting the corresponding record.
+The application checks whether the ID exists before deleting the corresponding record. IDs must contain numeric characters only.
 
 ### Total Command
 
@@ -106,6 +104,13 @@ Example output:
 
 ```text
 Total expenses: 2200 XAF
+```
+
+If the expense file is missing or contains no expense records, the application displays:
+
+```text
+Your expense tracker is empty.
+Total expenses: 0 XAF
 ```
 
 Invalid numeric records are skipped with a warning.
@@ -132,6 +137,8 @@ Total: 9500 XAF
 ```
 
 Category names are normalised to lowercase for grouping.
+
+If the expense file is missing or contains no expense records, the application displays an empty-tracker message and a total of 0 XAF.
 
 ### Command Argument Validation
 
@@ -167,8 +174,8 @@ Each record contains:
 
 | Field | Description |
 | --- | --- |
-| ID | Unique expense identifier |
-| date | Date and time the expense was recorded |
+| id | Unique numeric expense identifier |
+| date | Date and time the expense was recorded (`YYYY-MM-DD HH:MM`) |
 | amount | Expense amount in XAF |
 | category | Expense category |
 | note | Optional expense description |
@@ -182,10 +189,10 @@ data/expense.example.csv
 Example:
 
 ```csv
-ID,Date,Amount,Category,Note
-20261106141025,2026-11-06,1500,Food,Lunch
-20261107121530,2026-11-07,3000,Transport,Taxi fare
-20261108103045,2026-11-08,5000,Shopping,Groceries
+id,date,amount,category,note
+179397420012345,2026-11-06 14:10,1500,Food,Lunch
+179406093023456,2026-11-07 12:15,3000,Transport,Taxi fare
+179414824534567,2026-11-08 10:30,5000,Shopping,Groceries
 ```
 
 Personal expense data is excluded from Git tracking through `.gitignore`.
@@ -201,7 +208,7 @@ The application handles the following situations:
 - **Missing delete ID:** Displays an error and an example of the correct delete command.
 - **Invalid delete ID:** Rejects non-numeric IDs.
 - **Non-existent delete ID:** Displays an error when the requested ID cannot be found.
-- **Missing expense data file:** Displays an error when a command requiring the file cannot find it.
-- **Empty expense file:** Displays an appropriate empty-state message when listing expenses.
+- **Missing expense data file:** The add command creates the data file when needed. The list, total, and month commands display an empty-tracker message. The delete command displays an error if the file does not exist.
+- **Empty expense file:** List, total, and month display appropriate empty-state messages.
 - **Invalid amounts in stored records:** Total and monthly calculations skip invalid amounts and display a warning.
 - **Unexpected command arguments:** Displays an error or usage instructions when commands receive additional arguments.
