@@ -156,7 +156,7 @@ The CSV file uses the following columns:
 
 | Column | Description |
 | --- | --- |
-| id | Unique numeric expense identifier |
+| ID | Unique numeric expense identifier |
 | date | Date and time the expense was recorded (`YYYY-MM-DD HH:MM`) |
 | amount | Expense amount in XAF |
 | category | Expense category |
