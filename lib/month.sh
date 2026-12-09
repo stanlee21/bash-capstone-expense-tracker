@@ -6,6 +6,7 @@ monthly_expenses() {
     local current_month
     local total=0
     local id date amount category
+    local has_expenses=0
     local -A category_totals=()
 
     script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -14,17 +15,21 @@ monthly_expenses() {
     current_month=$(date +%Y-%m)
 
     if [[ ! -f "$file" ]]; then
-        echo "Error: Expense data file not found."
-        return 1
+        echo "Your expense tracker is empty."
+        echo "Total: 0 XAF"
+        return 0
     fi
 
-    echo "Monthly Expense Report - $(date +%B\ %Y)"
-
-    while IFS=, read -r id date amount category _; do
+    while IFS=, read -r id date amount category _ || [[ -n "$id$date$amount$category" ]]; do
         [[ "${id,,}" == "id" ]] && continue
         [[ -z "$id" ]] && continue
 
+        has_expenses=1
+
         if [[ "$date" == "$current_month"* ]]; then
+            amount="${amount#"${amount%%[![:space:]]*}"}"
+            amount="${amount%"${amount##*[![:space:]]}"}"
+
             if [[ ! "$amount" =~ ^[0-9]+$ ]] || [[ ${#amount} -gt 12 ]]; then
                 echo "Warning: Skipping invalid amount for expense ID $id." >&2
                 continue
@@ -40,6 +45,13 @@ monthly_expenses() {
 
     done < "$file"
 
+    if [[ "$has_expenses" -eq 0 ]]; then
+        echo "Your expense tracker is empty."
+        echo "Total: 0 XAF"
+        return 0
+    fi
+
+    echo "Monthly Expense Report - $(date +%B\ %Y)"
     echo ""
     echo "Expenses by category:"
 
