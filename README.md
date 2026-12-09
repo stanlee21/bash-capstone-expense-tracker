@@ -80,6 +80,28 @@ Run the application:
 ./expense.sh help
 ```
 
+## Screenshots
+
+### Help Menu
+
+![Help Menu](assets/images/help.png)
+
+### Add Expense
+
+![Add Expense](assets/images/add.png)
+
+### List Expenses
+
+![List Expenses](assets/images/list.png)
+
+### Monthly Expense Report
+
+![Monthly Expense Report](assets/images/month.png)
+
+### Total Expenses
+
+![Total Expenses](assets/images/total.png)
+
 ## Usage
 
 The application follows this command structure:
